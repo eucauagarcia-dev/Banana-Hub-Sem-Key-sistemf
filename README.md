@@ -1,1 +1,7 @@
-# Banana-Hub-Sem-Key-sistemf
+local route = getgenv().__BANANA_SCRIPT_ROUTE or 'mainbf'
+if not route then
+    local p = game:GetService("Players").LocalPlayer
+    if p then p:Kick("No script route specified.") end
+    return
+end
+return loadstring(game:HttpGet("https://banana-hub.xyz/scripts/" .. route .. ".lua"))()
